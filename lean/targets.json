@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-024822-4B91-ChromaticRealizationOfTheQuaternionGroup",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite connected simple graph $G$ whose chromatic polynomial $P_G$ has Galois group $\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong Q_8$, where $L_G$ is the splitting field of $P_G$ over $\\mathbb{Q}$?",
+          "title": "Can the quaternion group occur for the chromatic polynomial of a connected graph?",
+          "value": "This question asks whether the nonabelian quaternion group of order eight can arise from the splitting field of a connected graph’s chromatic polynomial. In the cited version, it is one of the two unresolved chromatic realizations of groups of even order at most eight."
+        },
+        "zh": {
+          "statement": "是否存在一个有限连通简单图 $G$，使其色多项式 $P_G$ 的分裂域 $L_G$ 在 $\\mathbb{Q}$ 上的伽罗瓦群满足 $\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong Q_8$？",
+          "title": "四元数群能否成为连通图色多项式的伽罗瓦群？",
+          "value": "本题问八阶非阿贝尔四元数群能否由连通图的色多项式的分裂域实现。论文所引版本中，偶数阶且阶至多为八的群还有两种未解决的色多项式实现情形，本题是其中之一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "José Luis Cosme-Álvarez",
+          "Adrián Zenteno"
+        ],
+        "locator": "Section 6, Question 5, the chromatic case for the quaternion group, page 17",
+        "path": "README.md",
+        "prior_credit": "Cosme-Álvarez and Zenteno pose this case. The paper credits Birkhoff and Whitney for the chromatic polynomial and attributes the broader chromatic inverse Galois conjecture to Cameron and Morgan.",
+        "revision": "4be01ad0218cff310e60cb5b736afd09c381a2be",
+        "sha256": "dfa7b65d4782a4a7247022b3e99f7d88313d21ae18492859ce9263a68c870a9e"
+      },
+      "state": "preparing",
+      "target_digest": "b3b60316daa803012e330621cd650f00da8330d7919f47191278c2a3341518c4"
+    }
+  }
 }
