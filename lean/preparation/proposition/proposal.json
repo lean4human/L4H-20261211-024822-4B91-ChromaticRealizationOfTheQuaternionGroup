@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite connected simple graph $G$",
+      "id": "connected-graph",
+      "lean_fragment": "∃ (n : ℕ) (G : SimpleGraph (Fin n)) (p : Polynomial ℤ),\n    G.Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $q$, a proper $q$-coloring is a map $c\\colon V(G)\\to\\{1,\\ldots,q\\}$ with $c(u)\\ne c(v)$ whenever $u$ and $v$ are adjacent.",
+      "id": "proper-colorings",
+      "lean_fragment": "Nat.card {color : Fin n → Fin q //\n          ∀ u v : Fin n, G.Adj u v → color u ≠ color v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The chromatic polynomial $P_G\\in\\mathbb{Z}[x]$ is characterized by $P_G(q)$ counting the proper $q$-colorings for every positive integer $q$.",
+      "id": "chromatic-polynomial",
+      "lean_fragment": "p : Polynomial ℤ),\n    G.Connected ∧\n    (∀ q : ℕ, 0 < q →\n      p.eval (q : ℤ) =\n        (Nat.card {color : Fin n → Fin q //\n          ∀ u v : Fin n, G.Adj u v → color u ≠ color v} : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $L_G$ is the splitting field of $P_G$ over $\\mathbb{Q}$?",
+      "id": "rational-splitting-field",
+      "lean_fragment": "Polynomial.Gal (p.map (algebraMap ℤ ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has Galois group $\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong Q_8$",
+      "id": "quaternion-isomorphism",
+      "lean_fragment": "Nonempty (Polynomial.Gal (p.map (algebraMap ℤ ℚ)) ≃* QuaternionGroup 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4be01ad0218cff310e60cb5b736afd09c381a2be",
+  "reading": {
+    "en": {
+      "contribution": "This registration formulates the quaternion chromatic case of Question 5 using proper colorings and the rational splitting field of the entire chromatic polynomial of one finite connected simple graph.",
+      "credit": "José Luis Cosme-Álvarez and Adrián Zenteno pose this case in Question 5. Their paper credits Birkhoff and Whitney for introducing the chromatic polynomial and attributes the broader chromatic inverse Galois conjecture to Cameron and Morgan.",
+      "motivation": "The chromatic inverse Galois problem asks which finite groups arise from the splitting fields of chromatic polynomials. In the cited version, the quaternion group of order eight is one of the two unresolved chromatic realizations for groups of even order at most eight.",
+      "statement": "Does there exist a finite connected simple graph $G$ whose chromatic polynomial $P_G$ has Galois group $\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong Q_8$, where $L_G$ is the splitting field of $P_G$ over $\\mathbb{Q}$?",
+      "title": "Can the quaternion group occur for the chromatic polynomial of a connected graph?"
+    },
+    "zh": {
+      "contribution": "本登记对应第 5 问的四元数群色多项式子问，用恰当着色计数刻画一个有限连通简单图的色多项式，并以整个多项式在有理数域上的分裂域表述群的实现。",
+      "credit": "José Luis Cosme-Álvarez 和 Adrián Zenteno 在第 5 问提出这个子问。论文将色多项式的引入归功于 Birkhoff 和 Whitney，并将更一般的色多项式逆伽罗瓦猜想归于 Cameron 和 Morgan。",
+      "motivation": "色多项式的逆伽罗瓦问题研究哪些有限群能由图的色多项式的分裂域实现。所引论文版本中，阶至多为八的偶数阶群还有两种未解决的色多项式实现情形，八阶四元数群是其中之一。",
+      "statement": "是否存在一个有限连通简单图 $G$，使其色多项式 $P_G$ 的分裂域 $L_G$ 在 $\\mathbb{Q}$ 上的伽罗瓦群满足 $\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong Q_8$？",
+      "title": "四元数群能否成为连通图色多项式的伽罗瓦群？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-024822-4B91-ChromaticRealizationOfTheQuaternionGroup",
+  "review_scope": {
+    "boundary_cases": "Connectedness supplies a nonempty graph. A one-color palette is included. Rational roots and repeated occurrences of roots add no generators to the splitting field.",
+    "correspondence": {
+      "conclusion": "The entire chromatic polynomial has rational splitting-field Galois group isomorphic to the quaternion group of order eight.",
+      "correspondence": "Relabel the vertex set and the palette by finite ordinals. Evaluate the integer polynomial at every positive palette size, and map its coefficients to the rationals to form its splitting-field group.",
+      "definitions": "Section 3 defines finite simple graphs, proper colorings and the integer chromatic polynomial. Section 2 defines the splitting field over the rationals and its Galois group.",
+      "hypotheses": "The graph is finite, simple and connected. A single associated polynomial counts proper colorings at every positive integer palette size.",
+      "reviewer": "site-review-adseEuxT1HLmnLYPaXoymI2JxjsS8VFkElP0hsUD6D0",
+      "scope": "Question 5 separately asks about two groups and two polynomial families. The quaternion chromatic case has its own existential graph witness.",
+      "source_statement": "Section 6, Question 5 asks whether a connected graph has a chromatic polynomial with quaternion Galois group. Table 1 on page 17 records this cell as open."
+    },
+    "dependencies": "The target imports Mathlib. Sections 2 and 3 supply the mathematical definitions. Proposition 3.1 relates the connected formulation to chromatic realizations by arbitrary finite simple graphs.",
+    "domains": "The vertex count ranges over natural numbers. Palette size ranges over positive natural numbers. The polynomial has integer coefficients and its splitting field is taken over the rationals.",
+    "nonvacuity": "A one-vertex graph meets the graph and polynomial-count conditions. The group isomorphism is the open realization condition.",
+    "preparer": "site-publication-4be01ad0218cff310e60cb5b736afd09c381a2be",
+    "reviewer": "site-review-adseEuxT1HLmnLYPaXoymI2JxjsS8VFkElP0hsUD6D0",
+    "source_sha256": "dfa7b65d4782a4a7247022b3e99f7d88313d21ae18492859ce9263a68c870a9e",
+    "target_digest": "b3b60316daa803012e330621cd650f00da8330d7919f47191278c2a3341518c4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José Luis Cosme-Álvarez",
+      "Adrián Zenteno"
+    ],
+    "locator": "Section 6, Question 5, the chromatic case for the quaternion group, page 17",
+    "path": "README.md",
+    "prior_credit": "Cosme-Álvarez and Zenteno pose this case. The paper credits Birkhoff and Whitney for the chromatic polynomial and attributes the broader chromatic inverse Galois conjecture to Cameron and Morgan.",
+    "revision": "4be01ad0218cff310e60cb5b736afd09c381a2be",
+    "sha256": "dfa7b65d4782a4a7247022b3e99f7d88313d21ae18492859ce9263a68c870a9e"
+  },
+  "source_digest": "dfa7b65d4782a4a7247022b3e99f7d88313d21ae18492859ce9263a68c870a9e",
+  "sources": {
+    "README.md": {
+      "sha256": "dfa7b65d4782a4a7247022b3e99f7d88313d21ae18492859ce9263a68c870a9e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (p : Polynomial ℤ),\n    G.Connected ∧\n    (∀ q : ℕ, 0 < q →\n      p.eval (q : ℤ) =\n        (Nat.card {color : Fin n → Fin q //\n          ∀ u v : Fin n, G.Adj u v → color u ≠ color v} : ℤ)) ∧\n    Nonempty (Polynomial.Gal (p.map (algebraMap ℤ ℚ)) ≃* QuaternionGroup 2)\n",
+    "state": "preparing",
+    "target_digest": "b3b60316daa803012e330621cd650f00da8330d7919f47191278c2a3341518c4"
+  },
+  "target_id": "proposition"
+}
