@@ -24,6 +24,30 @@
           "value": "本题问八阶非阿贝尔四元数群能否由连通图的色多项式的分裂域实现。论文所引版本中，偶数阶且阶至多为八的群还有两种未解决的色多项式实现情形，本题是其中之一。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness supplies a nonempty graph. A one-color palette is included. Rational roots and repeated occurrences of roots add no generators to the splitting field.",
+        "correspondence": {
+          "conclusion": "The entire chromatic polynomial has rational splitting-field Galois group isomorphic to the quaternion group of order eight.",
+          "correspondence": "Relabel the vertex set and the palette by finite ordinals. Evaluate the integer polynomial at every positive palette size, and map its coefficients to the rationals to form its splitting-field group.",
+          "definitions": "Section 3 defines finite simple graphs, proper colorings and the integer chromatic polynomial. Section 2 defines the splitting field over the rationals and its Galois group.",
+          "hypotheses": "The graph is finite, simple and connected. A single associated polynomial counts proper colorings at every positive integer palette size.",
+          "reviewer": "site-review-adseEuxT1HLmnLYPaXoymI2JxjsS8VFkElP0hsUD6D0",
+          "scope": "Question 5 separately asks about two groups and two polynomial families. The quaternion chromatic case has its own existential graph witness.",
+          "source_statement": "Section 6, Question 5 asks whether a connected graph has a chromatic polynomial with quaternion Galois group. Table 1 on page 17 records this cell as open."
+        },
+        "dependencies": "The target imports Mathlib. Sections 2 and 3 supply the mathematical definitions. Proposition 3.1 relates the connected formulation to chromatic realizations by arbitrary finite simple graphs.",
+        "domains": "The vertex count ranges over natural numbers. Palette size ranges over positive natural numbers. The polynomial has integer coefficients and its splitting field is taken over the rationals.",
+        "evidence": {
+          "audit_sha256": "18ef2cd0a0fd6ae00e300e931a3195b4f2017c1d307028cc26531c7b8eb61b26",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e4572839d401173195a2c89e996738c74e2bd69db4111013b9f954f38c3f0dbd"
+        },
+        "nonvacuity": "A one-vertex graph meets the graph and polynomial-count conditions. The group isomorphism is the open realization condition.",
+        "preparer": "site-publication-4be01ad0218cff310e60cb5b736afd09c381a2be",
+        "reviewer": "site-review-adseEuxT1HLmnLYPaXoymI2JxjsS8VFkElP0hsUD6D0",
+        "source_sha256": "dfa7b65d4782a4a7247022b3e99f7d88313d21ae18492859ce9263a68c870a9e",
+        "target_digest": "b3b60316daa803012e330621cd650f00da8330d7919f47191278c2a3341518c4"
+      },
       "source": {
         "authors": [
           "José Luis Cosme-Álvarez",
@@ -35,7 +59,7 @@
         "revision": "4be01ad0218cff310e60cb5b736afd09c381a2be",
         "sha256": "dfa7b65d4782a4a7247022b3e99f7d88313d21ae18492859ce9263a68c870a9e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b3b60316daa803012e330621cd650f00da8330d7919f47191278c2a3341518c4"
     }
   }
